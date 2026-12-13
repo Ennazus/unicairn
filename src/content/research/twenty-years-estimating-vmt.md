@@ -1,5 +1,5 @@
 ---
-title: "What twenty years of estimating VMT has taught me"
+title: "The longer I study VMT, the more I know what I don't know"
 description: "Twenty years of trying to estimate and forecast VMT, with induced travel from highway capacity as the test case: measure the short run, and treat the long run as deep uncertainty."
 pubDate: 2026-12-12
 author: "Suzanne Childress"
@@ -7,14 +7,14 @@ tags: ["VMT", "induced travel", "evidence", "travel modeling"]
 draft: true
 ---
 
-In Denver around 2010, I made maps of household travel survey and model results across the region, coloring each area by how much its households drove. Dense downtown neighborhoods with frequent transit drove much less than the low-density, car-dependent areas at the edge of the region. I made the same kind of maps in Seattle and the Bay Area later and saw the same pattern each time. The relationship is strong and intuitive, but it doesn't tell a region what to do next, mostly because changing land use policy is not based on an optimization model. So planners have tried to reduce VMT through transportation policy instead, with pricing, transit, parking and road capacity, and that is where things get tangled up.
+In Denver around 2010, I made maps of household travel survey and model results across the region, coloring each area by how much its households drove. Dense downtown neighborhoods with frequent transit drove much less than the low-density, car-dependent areas at the edge of the region. I made the same kind of maps in Seattle and the Bay Area later and saw the same pattern each time. The relationship is strong and intuitive, but it doesn't tell a region what to do next, mostly because **changing land use policy is not based on an optimization model**. So planners have tried to reduce VMT through transportation policy instead, with pricing, transit, parking and road capacity, and that is where things get tangled up.
 
 <figure>
   <iframe src="/figures/vmt-twenty-years/puma_density_scatter.html" title="Denser places drive less" width="100%" height="520" style="border:0" loading="lazy"></iframe>
   <figcaption>Denser places drive less. Daily vehicle miles per person against residents per square mile for 34 Puget Sound areas, PSRC Household Travel Survey, 2023 and 2025. The fitted line falls about six daily miles per person for each tenfold increase in density.</figcaption>
 </figure>
 
-A couple of years before I made those maps, around 2008, I was working on a Denver transit project with David Kurth of Parsons Transportation Group, an expert in travel demand model development and validation, and he told me that the reason to build light rail is not to relieve congestion. I can't remember the reason he gave instead, but I remember being shocked, because I assumed relieving congestion was the whole point: you build transit, some people switch off the roads and onto the trains, and the roads get a little less crowded. That logic makes sense on first glance, and it turns out not to be that simple for transit, any more than it is that simple for building roads, because each one feeds back into economic development, into how people change their travel over time, and into where and how land gets developed, and all of that is complex and political.
+A couple of years before I made those maps, around 2008, I was working on a Denver transit project with David Kurth of Parsons Transportation Group, an expert in travel demand model development and validation, and he told me that the reason to build light rail is not to relieve congestion. I can't remember the reason he gave instead, but I remember being shocked, because I assumed relieving congestion was the whole point: you build transit, some people switch off the roads and onto the trains, and the roads get a little less crowded. That logic makes sense on first glance, and it turns out not to be that simple for transit, any more than it is that simple for building roads, **because each one feeds back into economic development, into how people change their travel over time, and into where and how land gets developed, and all of that is complex and political.**
 
 This post is an account of what twenty years of trying to estimate and forecast VMT, first as a modeler at three regional agencies and now as a data scientist, has taught me. Induced travel from highway capacity is the test case because we have been studying this more deeply recently in California.
 
@@ -29,26 +29,26 @@ Early in my career I believed that a sufficiently good model would give us a cre
   <figcaption style="font-size: 0.78rem; color: #a6a6c8; margin-top: 0.4rem; line-height: 1.4;">Brigid on the bus downtown, when day care was across the street from my office.</figcaption>
 </figure>
 
-When a tolled tunnel replaced the Alaskan Way Viaduct in Seattle, the project came with careful forecasts of traffic volumes and toll revenue, and I worked on a before/after study of the change using big data. Within about a year, COVID had made those forecasts irrelevant. Before COVID, my three-year-old daughter Brigid and I rode the bus downtown together all the time, since her day care was near my office. Once the office closed, I still had to get her to day care, so I drove her through the new tunnel, faster than I should have, with downtown empty around us, and then drove back home to work. None of the forecasts had planned for that.
+When a tolled tunnel replaced the Alaskan Way Viaduct in Seattle, the project came with careful forecasts of traffic volumes and toll revenue, and I worked on a before/after study of the change using big data. Within about a year, COVID had made those forecasts irrelevant. Before COVID, my three-year-old daughter Brigid and I rode the bus downtown together all the time, since her day care was near my office. Once the office closed, I still had to get her to day care, so I drove her through the new tunnel, faster than I should have, with downtown empty around us, and then drove back home to work. None of the forecasts had planned for that of course.
 
 ## Plan Bay Area
 
 California requires each MPO to show that its long-range plan meets a state greenhouse gas target, which for Plan Bay Area 2050+ was a 19% per-capita reduction in emissions from cars and light trucks by 2035, relative to 2005. I was at MTC during that cycle, building the region's next travel model while colleagues ran the current one for the plan. Like every MPO under SB 375, the team needed results consistent with the published research on how land use, pricing and road capacity change driving, and for strategies no regional model represents, such as e-bikes and bikeshare, it relied on the off-model methods that MTC documents publicly.
 
-A regional model has an advantage the research lacks, since it carries the region's actual network and land use along with a detailed, agreed-upon future for both, and the feedback between them is why the model's results don't match an elasticity taken from the research once congestion and location choices adjust together. Its weakness is that its sensitivities to change are hard to test against anything observed, so it is incredibily challenging to show the model is correctly sensitive to any change. The research has limits of its own, which I take up below, and I came away convinced that neither offers strong grounds for long-range planning.
+A regional model has some important facets that the research body doesn't because it containts region's actual network and land use along with a detailed, agreed-upon future for both, and **the feedback between them is why the model's results don't match an elasticity taken from the research once congestion and location choices adjust together**. Its weakness is that its sensitivities to change are hard to test against anything observed, so it is incredibily challenging to show the model is correctly sensitive to any change. The research has limits of its own, which I take up below, and I came away convinced that neither offers strong grounds for long-range planning.
 
 ## What I stopped believing
 
-I no longer think a more detailed model will produce a credible long-range forecast of VMT. The inputs carry too much uncertainty, from pandemics and fuel prices to tax policy and where jobs and housing actually locate, and there is little reason to assume the relationships among those variables stay fixed over thirty years, so a model can represent individual behavior faithfully and still miss the regional outcome because conditions have changed since it was estimated.
+I no longer think a more detailed model will produce a credible long-range forecast of VMT on their own. The inputs carry too much uncertainty, from pandemics and fuel prices to tax policy and where jobs and housing actually locate, and there is little reason to assume the relationships among those variables stay fixed over thirty years, so a model can represent individual behavior faithfully and still miss the regional outcome because conditions have changed since it was estimated.
 
-What has changed for me is measurement. Working with connected vehicle data, I can observe VMT on the road network over time with a fidelity I never had as a modeler, and that shifts what can count as evidence. My conclusion is that we do not have, and may never have, a reliable way to estimate long-range future VMT, while there is a great deal we can do in the short term if we ground it in what has been clearly observed.
+Over time, I became much more interested in statistical measurement, first starting with household travel surveys. Working with connected vehicle data recently, I can observe VMT on the road network over time with a fidelity I never had as a modeler, and that shifts what can count as evidence. My conclusion is that we do not have, and may never have, a reliable way to estimate long-range future VMT, while there is a great deal we can do in the short term if we ground it in what has been clearly observed.
 
 <figure>
   <iframe src="/figures/vmt-twenty-years/puma_vmt_map.html" title="Daily vehicle miles per person by home area, PSRC Household Travel Survey, 2023 and 2025 pooled" width="100%" height="640" style="border:0" loading="lazy"></iframe>
   <figcaption>Daily vehicle miles per person by home area, PSRC Household Travel Survey, 2023 and 2025 pooled. This map stops at areas of roughly 100,000 people because a survey of a few thousand households cannot support anything finer.</figcaption>
 </figure>
 
-At StreetLight I am building new methods for estimating VMT that will allow for much more granular measurement.
+Disclosure: At StreetLight I am building new methods for estimating VMT that will allow for much more granular measurement.
 
 The sections below test that conclusion on induced travel with an evidence framework I am developing, which asks how strong the evidence for an intervention is and how well it fits the decision practitioners actually face.
 
@@ -71,6 +71,7 @@ At metropolitan scale over decades the association is consistent, but for a spec
 **Fit to the decision: Low.** Feedback between capacity and demand, land use that changes with the network, and shifting regional conditions mean metro averages cannot stand in for one project, which makes this a deep uncertainty problem where the goal is a decision that holds up across plausible futures.
 
 ## Why density is clearer to me
+
 
 The density relationship in the opening scatter is harder to argue with than induced travel because the mechanism is direct. Putting more households in dense places with frequent transit changes what sits close to them: destinations are nearer, more trips can be walked or taken on transit, and fewer households need a second car. Nothing in that chain depends on congestion relief that later fills back in, or on development that slowly migrates toward new capacity, so there is no hidden feedback waiting to reverse the effect. Adding lane miles works through travel time savings that invite more driving, shift where people live and where firms locate, and play out over decades in ways no single study can isolate.
 
