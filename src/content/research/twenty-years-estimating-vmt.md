@@ -48,7 +48,7 @@ Over time, I became much more interested in statistical measurement, first start
   <figcaption>Daily vehicle miles per person by home area, PSRC Household Travel Survey, 2023 and 2025 pooled. This map stops at areas of roughly 100,000 people because a survey of a few thousand households cannot support anything finer.</figcaption>
 </figure>
 
-Disclosure: At StreetLight I am building new methods for estimating VMT that will allow for much more granular measurement.
+Disclosure: At StreetLight I am building new methods for estimating VMT that will allow for much more granular measurement. **These views are solely my own 100% and do not reflect the views of StreetLight or Jacobs.**
 
 The sections below test that conclusion on induced travel with an evidence framework I am developing, which asks how strong the evidence for an intervention is and how well it fits the decision practitioners actually face.
 
